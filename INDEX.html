@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showroom Baluarte - Estrategia y Legado</title>
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary-blue: #002060;
+            --secondary-blue: #004080;
+            --accent-blue: #007bff;
+            --light-blue: #e6f0fa;
+            --dark-overlay: rgba(0, 32, 96, 0.95);
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-light: #f0f0f0;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-blue);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- FONDO / MARCA DE AGUA --- */
+        .watermark-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('showroom/logo.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: auto 80vh;
+            background-attachment: fixed;
+            opacity: 0.08;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .brand h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+        .lang-btn {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all var(--transition-speed);
+        }
+        .lang-btn:hover { background-color: var(--white); color: var(--primary-blue); }
+
+        /* --- HERO CON VIDEO --- */
+        .hero { padding: 2rem 1rem 4rem 1rem; background-color: var(--primary-blue); color: var(--white); position: relative; text-align: center; }
+
+        .video-wrapper {
+            position: relative; width: 100%; max-width: 1100px; margin: 0 auto 2rem auto;
+            border-radius: 15px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1); background-color: #000;
+        }
+
+        .video-wrapper video { width: 100%; height: auto; display: block; object-fit: cover; }
+
+        .video-overlay {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90%; text-align: center; z-index: 10;
+            background: rgba(0, 32, 96, 0.65); padding: 3rem 2rem;
+            backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+        }
+
+        .video-overlay h2 { font-size: 2.2rem; margin-bottom: 0.5rem; text-shadow: 0 4px 8px rgba(0,0,0,0.5); line-height: 1.2; }
+        .video-overlay p { font-size: 1.2rem; font-weight: 300; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 3px; }
+
+        .hero-content {
+            max-width: 900px; width: 100%; background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px); padding: 2rem; border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1); text-align: left; margin: 0 auto;
+        }
+
+        .hero-content h3 { color: var(--white); border-bottom: 2px solid var(--accent-blue); padding-bottom: 0.5rem; margin-bottom: 1rem; display: inline-block; }
+        .hero-content p { margin-bottom: 1rem; font-size: 1rem; color: #ddd; }
+
+        /* --- SECCIONES SHOWROOM --- */
+        main { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+
+        .showroom-section {
+            display: flex; flex-direction: column; gap: 2rem; margin-bottom: 4rem;
+            background: rgba(255, 255, 255, 0.9); border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 32, 96, 0.15); border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @media (min-width: 768px) {
+            .showroom-section:nth-child(even) { flex-direction: row-reverse; }
+            .showroom-section { flex-direction: row; }
+            .video-overlay h2 { font-size: 3rem; }
+        }
+
+        .image-container { flex: 1; min-height: 300px; background-color: #ddd; position: relative; }
+        .image-container img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .image-container:hover img { transform: scale(1.05); }
+
+        .text-container { flex: 1; padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .section-badge { background-color: var(--primary-blue); color: var(--white); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.8rem; text-transform: uppercase; align-self: flex-start; margin-bottom: 1rem; }
+        .text-container h3 { font-size: 1.8rem; color: var(--primary-blue); margin-bottom: 0.5rem; }
+        .text-container h4 { font-size: 1.2rem; color: var(--secondary-blue); font-style: italic; margin-bottom: 1.5rem; }
+        
+        .concept-box { background-color: var(--light-blue); padding: 1rem; border-left: 4px solid var(--accent-blue); margin-bottom: 1.5rem; border-radius: 0 4px 4px 0; }
+        .details-list { list-style: none; }
+        .details-list li { margin-bottom: 1rem; position: relative; padding-left: 1.5rem; }
+        .details-list li::before { content: "•"; color: var(--accent-blue); font-weight: bold; position: absolute; left: 0; font-size: 1.2rem; }
+
+        /* --- NUEVA SECCIÓN MARKETING --- */
+        .marketing-section {
+            background: linear-gradient(to bottom, #ffffff, var(--light-blue));
+            padding: 4rem 1rem;
+            margin-top: 4rem;
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .mk-header { text-align: center; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .mk-header h2 { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 1rem; text-transform: uppercase; }
+        .mk-quote { font-size: 1.4rem; font-style: italic; color: var(--secondary-blue); font-weight: 300; border-left: 4px solid var(--accent-blue); padding-left: 1rem; text-align: left; }
+
+        /* Fases Grid */
+        .phases-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;
+        }
+
+        .phase-card {
+            background: var(--white); border-radius: 10px; padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--secondary-blue);
+            transition: transform 0.3s;
+        }
+
+        .phase-card:hover { transform: translateY(-5px); }
+        
+        .phase-number { font-size: 3rem; color: rgba(0, 32, 96, 0.1); font-weight: bold; line-height: 1; margin-bottom: -1rem; display: block; }
+        .phase-card h3 { font-size: 1.5rem; color: var(--primary-blue); margin-bottom: 1rem; position: relative; }
+        .phase-card h4 { font-size: 1.1rem; color: var(--accent-blue); margin-bottom: 1rem; font-weight: bold; }
+        .phase-card p { font-size: 0.95rem; margin-bottom: 1rem; color: #555; }
+        .phase-list { font-size: 0.9rem; padding-left: 1rem; color: #666; }
+        .phase-list li { margin-bottom: 0.5rem; }
+
+        /* Acciones Grid */
+        .actions-title { text-align: center; color: var(--primary-blue); margin-bottom: 2rem; font-size: 1.8rem; }
+        
+        .actions-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 4rem;
+        }
+
+        .action-item {
+            background: rgba(255, 255, 255, 0.8); padding: 1.5rem; border-radius: 8px;
+            border-left: 4px solid var(--primary-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .action-item h4 { color: var(--primary-blue); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .action-item p { font-size: 0.9rem; color: #555; }
+
+        /* Master CTA */
+        .master-cta {
+            background-color: var(--primary-blue); color: var(--white);
+            padding: 3rem 2rem; text-align: center; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid var(--white);
+        }
+        .master-cta h3 { font-size: 1.5rem; margin-bottom: 1rem; letter-spacing: 1px; }
+        .master-cta .highlight { color: var(--accent-blue); font-weight: bold; }
+
+        /* --- FOOTER --- */
+        footer { background-color: #000a1a; color: var(--white); text-align: center; padding: 2rem; border-top: 4px solid var(--secondary-blue); }
+        footer p { opacity: 0.7; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="watermark-bg"></div>
+
+    <header>
+        <div class="brand"><h1 data-i18n="header_title">Showroom Baluarte</h1></div>
+        <button class="lang-btn" id="langToggle">EN / ES</button>
+    </header>
+
+    <section class="hero">
+        <div class="video-wrapper">
+            <video autoplay muted loop playsinline controls id="promoVideo">
+                <source src="video/video.mp4" type="video/mp4">Tu navegador no soporta video.
+            </video>
+            <div class="video-overlay">
+                <h2 data-i18n="hero_main_title">SHOWROOM DE IDENTIDAD BALUARTE</h2>
+                <p data-i18n="hero_subtitle">"El Legado en Vivo"</p>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h3 data-i18n="obj_title">Objetivo</h3>
+            <p data-i18n="obj_text">Vender 500 viviendas de 150 m² a 500.000 €/unidad, en récord, a través de la inmersión en la propuesta de valor de la Fundación de Preservación de Identidad.</p>
+            <br><h3 data-i18n="concept_title">Concepto Central</h3>
+            <p data-i18n="concept_text">Un viaje a través de los valores de Baluarte: seguridad, linaje, prosperidad y paz.</p>
+        </div>
+    </section>
+
+    <main>
+        <!-- PUNTO 1 -->
+        <article class="showroom-section">
+            <div class="image-container"><img src="showroom/showbalu1.png" alt="Portal"></div>
+            <div class="text-container">
+                <span class="section-badge" data-i18n="sec1_badge">Punto 1</span>
+                <h3 data-i18n="sec1_title">El Portal de Acceso Biométrico</h3>
+                <h4 data-i18n="sec1_subtitle">"El Umbral del Paraíso"</h4>
+                <div class="concept-box"><p data-i18n="sec1_desc">No hay puerta ni recepcionista. Pared elegante de mármol oscuro y sensor biométrico.</p></div>
+                <h5 style="color:var(--primary-blue);" data-i18n="contrib_label">Aportación:</h5>
+                <ul class="details-list">
+                    <li data-i18n="sec1_contrib">Experiencia de exclusividad inmediata. "Aquí no entra cualquiera".</li>
+                    <li data-i18n="sec1_func"><strong>Funcionamiento:</strong> Huella precargada. La pared se abre. Mensaje: "Bienvenido al Legado".</li>
+                    <li data-i18n="sec1_impact"><strong>Impacto:</strong> Transforma la visita en una "admisión".</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- PUNTO 2 -->
+        <article class="showroom-section">
+            <div class="image-container"><img src="showroom/showbalu2.png" alt="Raíces"></div>
+            <div class="text-container">
+                <span class="section-badge" data-i18n="sec2_badge">Punto 2</span>
+                <h3 data-i18n="sec2_title">El Hall de las Raíces</h3>
+                <h4 data-i18n="sec2_subtitle">"El Árbol Genealógico Digital"</h4>
+                <div class="concept-box"><p data-i18n="sec2_desc">Espacio semicircular con proyección interactiva del árbol genealógico.</p></div>
+                <h5 style="color:var(--primary-blue);" data-i18n="contrib_label">Aportación:</h5>
+                <ul class="details-list">
+                    <li data-i18n="sec2_contrib">Conecta con la identidad y el criterio de los "8 apellidos".</li>
+                    <li data-i18n="sec2_func"><strong>Funcionamiento:</strong> El sistema busca conexiones con linajes históricos. Escudos y fechas.</li>
+                    <li data-i18n="sec2_impact"><strong>Impacto:</strong> El comprador siente que su historia es parte de la comunidad.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- PUNTO 3 -->
+        <article class="showroom-section">
+            <div class="image-container"><img src="showroom/showbalu3.png" alt="Blindaje"></div>
+            <div class="text-container">
+                <span class="section-badge" data-i18n="sec3_badge">Punto 3</span>
+                <h3 data-i18n="sec3_title">La Cámara del Blindaje</h3>
+                <h4 data-i18n="sec3_subtitle">"El Santuario Inexpugnable"</h4>
+                <div class="concept-box"><p data-i18n="sec3_desc">Sala oscura con pantalla 360º y maqueta holográfica del complejo.</p></div>
+                <h5 style="color:var(--primary-blue);" data-i18n="contrib_label">Aportación:</h5>
+                <ul class="details-list">
+                    <li data-i18n="sec3_contrib">Visualiza la seguridad extrema y la autonomía de Baluarte.</li>
+                    <li data-i18n="sec3_func"><strong>Funcionamiento:</strong> Proyección inmersiva (cámaras, drones). Navegación por la maqueta.</li>
+                    <li data-i18n="sec3_impact"><strong>Impacto:</strong> Se siente la seguridad inquebrantable.</li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- NUEVA SECCIÓN MARKETING -->
+    <section class="marketing-section">
+        <div class="mk-header">
+            <h2 data-i18n="mk_title">Estrategia Digital</h2>
+            <p class="mk-quote" data-i18n="mk_quote">"No buscamos clics; buscamos invitaciones."</p>
+        </div>
+
+        <!-- FASES -->
+        <div class="phases-grid">
+            <!-- Fase 1 -->
+            <div class="phase-card">
+                <span class="phase-number">01</span>
+                <h3 data-i18n="mk_phase1_title">Algoritmo de Linaje</h3>
+                <h4 data-i18n="mk_phase1_sub">Segmentación Psicográfica</h4>
+                <p data-i18n="mk_phase1_desc">En lugar de "dinero", segmentamos por valores y preocupación por el entorno. Público: 40-65 años, altos directivos.</p>
+                <ul class="phase-list">
+                    <li data-i18n="mk_phase1_act1">"Shadow Marketing": Preguntas como "¿Siente que el mundo desaparece?".</li>
+                    <li data-i18n="mk_phase1_act2">Canales: LinkedIn (por cargo) y YouTube (geopolítica/historia).</li>
+                </ul>
+            </div>
+
+            <!-- Fase 2 -->
+            <div class="phase-card">
+                <span class="phase-number">02</span>
+                <h3 data-i18n="mk_phase2_title">Embudo de Exclusividad</h3>
+                <h4 data-i18n="mk_phase2_sub">Pre-Cualificación Digital</h4>
+                <p data-i18n="mk_phase2_desc">Olvida el formulario común. Sistema de filtro estricto para crear ansiedad positiva y deseo de aceptación.</p>
+                <ul class="phase-list">
+                    <li data-i18n="mk_phase2_act1">Landing Page Ciega: Minimalista (Negro/Dorado/Mármol).</li>
+                    <li data-i18n="mk_phase2_act2">"Gancho del Linaje": Mensaje tras rellenar datos: "Su perfil ha sido enviado a la Cúpula".</li>
+                </ul>
+            </div>
+
+            <!-- Fase 3 -->
+            <div class="phase-card">
+                <span class="phase-number">03</span>
+                <h3 data-i18n="mk_phase3_title">Experiencia Digital</h3>
+                <h4 data-i18n="mk_phase3_sub">Cierre y Retargeting</h4>
+                <p data-i18n="mk_phase3_desc">La experiencia se vuelve personal y física tras pasar el filtro digital.</p>
+                <ul class="phase-list">
+                    <li data-i18n="mk_phase3_act1">Invitación NFT: "Llave Digital Temporal" de un solo uso.</li>
+                    <li data-i18n="mk_phase3_act2">Retargeting: Testimonios de "La Cúpula" sobre la filosofía, no ofertas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ACCIONES RECOMENDADAS -->
+        <h3 class="actions-title" data-i18n="mk_actions_title">Acciones de Ejecución</h3>
+        <div class="actions-grid">
+            <div class="action-item">
+                <h4 data-i18n="mk_act_pod">Podcast "El Baluarte"</h4>
+                <p data-i18n="mk_act_pod_desc">5 episodios sobre historia y seguridad. Posicionamiento como expertos.</p>
+            </div>
+            <div class="action-item">
+                <h4 data-i18n="mk_act_inf">Influencia Real</h4>
+                <p data-i18n="mk_act_inf_desc">Columnistas y empresarios hablando de la necesidad de refugios seguros.</p>
+            </div>
+            <div class="action-item">
+                <h4 data-i18n="mk_act_mail">Email "Crónicas del Paraíso"</h4>
+                <p data-i18n="mk_act_mail_desc">Newsletter exclusiva con avances del Hub Digital y Club 90s.</p>
+            </div>
+            <div class="action-item">
+                <h4 data-i18n="mk_act_seo">Google Search "Blindado"</h4>
+                <p data-i18n="mk_act_seo_desc">Captar búsquedas de seguridad/inversión refugio. La única solución real.</p>
+            </div>
+        </div>
+
+        <!-- MASTER CTA -->
+        <div class="master-cta">
+            <h3 data-i18n="mk_master_cta">BALUARTE: No es donde vive, es quién es usted. <span class="highlight" data-i18n="mk_master_cta_sub">Solicite su ingreso a la Fundación.</span></h3>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer_text">&copy; 2026 Showroom Baluarte by SHIMA SPECIAL INVESTMENTS. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            es: {
+                header_title: "Showroom Baluarte",
+                hero_main_title: "SHOWROOM DE IDENTIDAD BALUARTE",
+                hero_subtitle: "\"El Legado en Vivo\"",
+                obj_title: "Objetivo",
+                obj_text: "Vender 500 viviendas de 150 m² a 500.000 €/unidad, en récord, a través de la inmersión en la propuesta de valor de la Fundación de Preservación de Identidad.",
+                concept_title: "Concepto Central",
+                concept_text: "Un viaje a través de los valores de Baluarte: seguridad, linaje, prosperidad y paz.",
+                sec1_badge: "Punto 1", sec1_title: "El Portal de Acceso Biométrico", sec1_subtitle: "\"El Umbral del Paraíso\"",
+                sec1_desc: "No hay puerta ni recepcionista. Pared elegante de mármol oscuro y sensor biométrico.",
+                contrib_label: "Aportación:", sec1_contrib: "Experiencia de exclusividad inmediata. \"Aquí no entra cualquiera\".",
+                sec1_func: "<strong>Funcionamiento:</strong> Huella precargada. La pared se abre. Mensaje: \"Bienvenido al Legado\".",
+                sec1_impact: "<strong>Impacto:</strong> Transforma la visita en una \"admisión\".",
+                sec2_badge: "Punto 2", sec2_title: "El Hall de las Raíces", sec2_subtitle: "\"El Árbol Genealógico Digital\"",
+                sec2_desc: "Espacio semicircular con proyección interactiva del árbol genealógico.",
+                contrib_label: "Aportación:", sec2_contrib: "Conecta con la identidad y el criterio de los \"8 apellidos\".",
+                sec2_func: "<strong>Funcionamiento:</strong> El sistema busca conexiones con linajes históricos. Escudos y fechas.",
+                sec2_impact: "<strong>Impacto:</strong> El comprador siente que su historia es parte de la comunidad.",
+                sec3_badge: "Punto 3", sec3_title: "La Cámara del Blindaje", sec3_subtitle: "\"El Santuario Inexpugnable\"",
+                sec3_desc: "Sala oscura con pantalla 360º y maqueta holográfica del complejo.",
+                contrib_label: "Aportación:", sec3_contrib: "Visualiza la seguridad extrema y la autonomía de Baluarte.",
+                sec3_func: "<strong>Funcionamiento:</strong> Proyección inmersiva (cámaras, drones). Navegación por la maqueta.",
+                sec3_impact: "<strong>Impacto:</strong> Se siente la seguridad inquebrantable.",
+
+                // MARKETING TEXTS
+                mk_title: "Estrategia de Marketing Digital",
+                mk_quote: "\"No buscamos clics; buscamos invitaciones. Aquí tienes la fórmula dividida en tres fases:\"",
+                mk_phase1_title: "El Algoritmo de Linaje", mk_phase1_sub: "Segmentación Psicográfica",
+                mk_phase1_desc: "En lugar de segmentar por dinero, vamos por valores. Público: Españoles 40-65 años, directivos, familias de historia y seguridad.",
+                mk_phase1_act1: "Campañas de \"Shadow Marketing\". Preguntas: \"¿Siente que el mundo que conocía está desapareciendo?\"",
+                mk_phase1_act2: "Canales: LinkedIn (cargo/empresa) y YouTube (vídeos de geopolítica/historia de España).",
+                mk_phase2_title: "El Embudo de Exclusividad", mk_phase2_sub: "Conversion Funnel",
+                mk_phase2_desc: "Sistema de Pre-Cualificación Digital. No damos info hasta que dan datos.",
+                mk_phase2_act1: "Landing Page Ciega: Minimalista (negro, dorado, mármol). Botón: \"Solicitar Estudio de Idoneidad\".",
+                mk_phase2_act2: "\"Gancho del Linaje\": Al terminar: \"Su perfil ha sido enviado a la Cúpula. Si es idóneo, contacto en 48h\".",
+                mk_phase3_title: "Experiencia Digital Inmersiva", mk_phase3_sub: "Cierre",
+                mk_phase3_desc: "Para los que pasan el filtro, la experiencia es personal.",
+                mk_phase3_act1: "Invitación NFT: \"Llave Digital Temporal\" (QR animado de un solo uso).",
+                mk_phase3_act2: "Retargeting de Prestigio: Testimonios de \"La Cúpula\" sobre filosofía, sin ofertas.",
+                mk_actions_title: "Acciones Recomendadas",
+                mk_act_pod: "Podcast \"El Baluarte\"", mk_act_pod_desc: "Serie de 5 episodios sobre historia y seguridad. Posicionamiento experto.",
+                mk_act_inf: "Marketing de Influencia Real", mk_act_inf_desc: "Columnistas y empresarios hablando de la necesidad de refugios seguros.",
+                mk_act_mail: "Email Marketing de Linaje", mk_act_mail_desc: "\"Crónicas del Paraíso\": Newsletter exclusiva con avances del Hub.",
+                mk_act_seo: "Google Search \"Blindado\"", mk_act_seo_desc: "Captar búsquedas de seguridad barrial e inversión refugio.",
+                mk_master_cta: "BALUARTE: No es donde vive, es quién es usted. Solicite su ingreso a la Fundación.",
+                footer_text: "&copy; 2026 Showroom Baluarte by SHIMA SPECIAL INVESTMENTS. Todos los derechos reservados."
+            },
+            en: {
+                header_title: "Baluarte Showroom",
+                hero_main_title: "BALUARTE IDENTITY SHOWROOM",
+                hero_subtitle: "\"The Living Legacy\"",
+                obj_title: "Objective",
+                obj_text: "Sell 500 homes of 150 m² at €500,000/unit, in record time, through immersion in the value proposition of the Identity Preservation Foundation.",
+                concept_title: "Central Concept",
+                concept_text: "A journey through Baluarte's values: safety, lineage, prosperity, and peace.",
+                sec1_badge: "Point 1", sec1_title: "The Biometric Access Portal", sec1_subtitle: "\"The Threshold of Paradise\"",
+                sec1_desc: "No door or receptionist. Elegant dark marble wall with biometric sensor.",
+                contrib_label: "Contribution:", sec1_contrib: "Immediate exclusivity experience. \"Not just anyone enters here\".",
+                sec1_func: "<strong>Operation:</strong> Preloaded fingerprint. Wall opens. Message: \"Welcome to the Legacy\".",
+                sec1_impact: "<strong>Impact:</strong> Transforms the visit into an \"admission\".",
+                sec2_badge: "Point 2", sec2_title: "The Hall of Roots", sec2_subtitle: "\"The Digital Family Tree\"",
+                sec2_desc: "Semicircular space with interactive family tree projection.",
+                contrib_label: "Contribution:", sec2_contrib: "Connects with identity and the \"8 surnames\" criterion.",
+                sec2_func: "<strong>Operation:</strong> System searches for historical lineage connections. Coats of arms and dates.",
+                sec2_impact: "<strong>Impact:</strong> The buyer feels their history is part of the community.",
+                sec3_badge: "Point 3", sec3_title: "The Armor Chamber", sec3_subtitle: "\"The Impregnable Sanctuary\"",
+                sec3_desc: "Dark room with 360º screen and holographic model.",
+                contrib_label: "Contribution:", sec3_contrib: "Visualizes extreme security and Baluarte's autonomy.",
+                sec3_func: "<strong>Operation:</strong> Immersive projection (cameras, drones). Navigation through model.",
+                sec3_impact: "<strong>Impact:</strong> Security is felt, unbreakable.",
+
+                // MARKETING TEXTS
+                mk_title: "Digital Marketing Strategy",
+                mk_quote: "\"We don't look for clicks; we look for invitations. Here is the formula divided into three phases:\"",
+                mk_phase1_title: "The Lineage Algorithm", mk_phase1_sub: "Psychographic Segmentation",
+                mk_phase1_desc: "Instead of segmenting by money, we target values. Audience: Spanish 40-65, executives, families valuing history and security.",
+                mk_phase1_act1: "\"Shadow Marketing\" campaigns. Questions: \"Do you feel the world you knew is disappearing?\"",
+                mk_phase1_act2: "Channels: LinkedIn (role/company) and YouTube (geopolitics/Spanish history videos).",
+                mk_phase2_title: "The Exclusivity Funnel", mk_phase2_sub: "Conversion Funnel",
+                mk_phase2_desc: "Digital Pre-Qualification System. We don't give info until they give data.",
+                mk_phase2_act1: "Blind Landing Page: Minimalist (black, gold, marble). Button: \"Request Suitability Study\".",
+                mk_phase2_act2: "\"Lineage Hook\": Upon completion: \"Your profile sent to the Summit. If suitable, contact in 48h\".",
+                mk_phase3_title: "Immersive Digital Experience", mk_phase3_sub: "Closing",
+                mk_phase3_desc: "For those who pass the filter, the experience becomes personal.",
+                mk_phase3_act1: "NFT Invitation: \"Temporary Digital Key\" (single-use animated QR).",
+                mk_phase3_act2: "Prestige Retargeting: Testimonials from \"The Summit\" on philosophy, no offers.",
+                mk_actions_title: "Recommended Actions",
+                mk_act_pod: "Podcast \"El Baluarte\"", mk_act_pod_desc: "5-episode series on history and security. Expert positioning.",
+                mk_act_inf: "Real Influence Marketing", mk_act_inf_desc: "Columnists and entrepreneurs discussing the need for safe havens.",
+                mk_act_mail: "Lineage Email Marketing", mk_act_mail_desc: "\"Chronicles of Paradise\": Exclusive newsletter with Hub updates.",
+                mk_act_seo: "Google Search \"Armored\"", mk_act_seo_desc: "Capture searches for neighborhood security and refuge investments.",
+                mk_master_cta: "BALUARTE: It's not where you live, it's who you are. Request your admission to the Foundation.",
+                footer_text: "&copy; 2026 Baluarte Showroom by SHIMA SPECIAL INVESTMENTS. All rights reserved."
+            }
+        };
+
+        let currentLang = 'es';
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    element.innerHTML = translations[currentLang][key];
+                }
+            });
+            document.documentElement.lang = currentLang;
+        }
+        document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+    </script>
+</body>
+</html>
